@@ -1,0 +1,892 @@
+{
+  "modules": {
+    "LegitScaffold": {
+      "enabled": false,
+      "keycode": 33,
+      "settings": {
+        "Shift Time": {
+          "type": "slider",
+          "value": 30.0
+        },
+        "Shift speed multiplier": {
+          "type": "slider",
+          "value": 0.3
+        },
+        "Pitch Check": {
+          "type": "bool",
+          "value": false
+        },
+        "Pitch Range": {
+          "type": "doubleslider",
+          "valueMin": 70.0,
+          "valueMax": 85.0
+        },
+        "Only Ground": {
+          "type": "bool",
+          "value": false
+        },
+        "Hold Shift": {
+          "type": "bool",
+          "value": false
+        },
+        "Block Switching": {
+          "type": "bool",
+          "value": false
+        },
+        "Blocks Only": {
+          "type": "bool",
+          "value": true
+        },
+        "Backwards Movement Only": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "Trajectories": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Color [H/S/B]": {
+          "type": "slider",
+          "value": 0.0
+        }
+      }
+    },
+    "ChestStealer": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Open Delay": {
+          "type": "doubleslider",
+          "valueMin": 125.0,
+          "valueMax": 150.0
+        },
+        "Steal Delay": {
+          "type": "doubleslider",
+          "valueMin": 125.0,
+          "valueMax": 150.0
+        },
+        "Auto Close": {
+          "type": "bool",
+          "value": true
+        },
+        "Close Delay": {
+          "type": "doubleslider",
+          "valueMin": 0.0,
+          "valueMax": 0.0
+        }
+      }
+    },
+    "SelfDestruct": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Delete logs": {
+          "type": "bool",
+          "value": true
+        },
+        "Remove Prefix": {
+          "type": "bool",
+          "value": true
+        },
+        "Remove ClickGui": {
+          "type": "bool",
+          "value": true
+        },
+        "Remove Binds": {
+          "type": "bool",
+          "value": false
+        },
+        "Hidden Modules": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "ChatBypass": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "InvManager": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Delay": {
+          "type": "slider",
+          "value": 150.0
+        },
+        "Open Inventory": {
+          "type": "bool",
+          "value": true
+        },
+        "Drop Trash": {
+          "type": "bool",
+          "value": true
+        },
+        "Auto Armor": {
+          "type": "bool",
+          "value": true
+        },
+        "Disable Movement": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "TimerRange": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Range": {
+          "type": "slider",
+          "value": 3.1
+        },
+        "Positive Timer": {
+          "type": "slider",
+          "value": 1.5
+        },
+        "Positive Ticks": {
+          "type": "slider",
+          "value": 10.0
+        },
+        "Negative Timer": {
+          "type": "slider",
+          "value": 0.45
+        },
+        "Negative Ticks": {
+          "type": "slider",
+          "value": 10.0
+        },
+        "Timer Boost": {
+          "type": "doubleslider",
+          "valueMin": 0.5,
+          "valueMax": 0.56
+        },
+        "Timer Charged": {
+          "type": "doubleslider",
+          "valueMin": 0.75,
+          "valueMax": 0.91
+        },
+        "Ignore Teams": {
+          "type": "bool",
+          "value": false
+        },
+        "Only on Ground": {
+          "type": "bool",
+          "value": false
+        },
+        "Only Forward": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "KeepSprint": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Defensive Motion": {
+          "type": "slider",
+          "value": 0.6
+        },
+        "Offensive Motion": {
+          "type": "slider",
+          "value": 0.85
+        },
+        "Chance": {
+          "type": "slider",
+          "value": 100.0
+        }
+      }
+    },
+    "CpsDisplay": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Left button": {
+          "type": "bool",
+          "value": true
+        },
+        "Right button": {
+          "type": "bool",
+          "value": false
+        },
+        "Color [H/S/B]": {
+          "type": "slider",
+          "value": 0.0
+        }
+      }
+    },
+    "JumpReset": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Only Click": {
+          "type": "bool",
+          "value": true
+        },
+        "Chance": {
+          "type": "slider",
+          "value": 100.0
+        }
+      }
+    },
+    "BackTrack": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Latency delay": {
+          "type": "slider",
+          "value": 49.0
+        },
+        "Enemy distance": {
+          "type": "slider",
+          "value": 3.13
+        },
+        "Only during combat": {
+          "type": "bool",
+          "value": true
+        },
+        "Render player position": {
+          "type": "bool",
+          "value": true
+        },
+        "Use themed colors": {
+          "type": "bool",
+          "value": false
+        },
+        "Box color [H/S/B]": {
+          "type": "slider",
+          "value": 350.0
+        },
+        "Disable on world change": {
+          "type": "bool",
+          "value": false
+        },
+        "Disable on disconnect": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "AutoLeave": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "/salir"
+        },
+        "Delay": {
+          "type": "slider",
+          "value": 0.0
+        }
+      }
+    },
+    "FastBreak": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Speed": {
+          "type": "slider",
+          "value": 50.0
+        }
+      }
+    },
+    "Inventory": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Sprint": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "PingSpoof": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Delay": {
+          "type": "slider",
+          "value": 500.0
+        }
+      }
+    },
+    "FastPlace": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Delay": {
+          "type": "slider",
+          "value": 1.0
+        },
+        "Blocks only": {
+          "type": "bool",
+          "value": true
+        },
+        "Separate Projectile Delay": {
+          "type": "bool",
+          "value": true
+        },
+        "Pitch Check": {
+          "type": "bool",
+          "value": false
+        },
+        "Projectile Delay": {
+          "type": "slider",
+          "value": 3.0
+        }
+      }
+    },
+    "AutoBlock": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Block duration": {
+          "type": "doubleslider",
+          "valueMin": 20.0,
+          "valueMax": 100.0
+        },
+        "Distance to player": {
+          "type": "doubleslider",
+          "valueMin": 0.0,
+          "valueMax": 3.0
+        },
+        "Chance": {
+          "type": "slider",
+          "value": 100.0
+        }
+      }
+    },
+    "Fullbright": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Gamma"
+        },
+        "Remove confusion effect": {
+          "type": "bool",
+          "value": true
+        },
+        "Fire Alpha": {
+          "type": "slider",
+          "value": 0.0
+        }
+      }
+    },
+    "AutoRefill": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Delay": {
+          "type": "doubleslider",
+          "valueMin": 0.0,
+          "valueMax": 0.0
+        },
+        "Pots": {
+          "type": "bool",
+          "value": true
+        },
+        "Soup": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "FreeLook": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "Nametags": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Percentage"
+        },
+        "Range": {
+          "type": "slider",
+          "value": 0.0
+        },
+        "Scale": {
+          "type": "slider",
+          "value": 6.4
+        },
+        "Opacity": {
+          "type": "slider",
+          "value": 185.0
+        },
+        "Armor": {
+          "type": "bool",
+          "value": false
+        },
+        "Durability": {
+          "type": "bool",
+          "value": false
+        },
+        "Distance": {
+          "type": "bool",
+          "value": true
+        },
+        "Show invis": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "AutoClick": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Click Mode": {
+          "type": "mode",
+          "value": "Left"
+        },
+        "Left Click Speed": {
+          "type": "doubleslider",
+          "valueMin": 40.0,
+          "valueMax": 40.0
+        },
+        "Only Use Weapons": {
+          "type": "bool",
+          "value": false
+        },
+        "Break Blocks": {
+          "type": "bool",
+          "value": true
+        },
+        "Precise Hit Selection": {
+          "type": "bool",
+          "value": false
+        },
+        "Hit Range": {
+          "type": "slider",
+          "value": 10.0
+        },
+        "Auto-Click in Inventory": {
+          "type": "bool",
+          "value": true
+        },
+        "Click Tick Delay": {
+          "type": "slider",
+          "value": 0.0
+        },
+        "Right Click Speed": {
+          "type": "doubleslider",
+          "valueMin": 40.0,
+          "valueMax": 40.0
+        },
+        "Only Use Blocks": {
+          "type": "bool",
+          "value": false
+        },
+        "Allow Eating \u0026 Drinking": {
+          "type": "bool",
+          "value": true
+        },
+        "Allow Using Bow": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "AimAssist": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Horizontal Aim Speed": {
+          "type": "slider",
+          "value": 45.0
+        },
+        "Horizontal Aim Fine-tuning": {
+          "type": "slider",
+          "value": 97.0
+        },
+        "Horizontal Randomization": {
+          "type": "slider",
+          "value": 1.2
+        },
+        "Field of View": {
+          "type": "slider",
+          "value": 188.0
+        },
+        "Enemy Detection Range": {
+          "type": "slider",
+          "value": 3.5
+        },
+        "Vertical Alignment Check": {
+          "type": "bool",
+          "value": true
+        },
+        "Vertical Randomization": {
+          "type": "slider",
+          "value": 1.2
+        },
+        "Vertical Aim Speed": {
+          "type": "slider",
+          "value": 11.0
+        },
+        "Vertical Aim Fine-tuning": {
+          "type": "slider",
+          "value": 5.0
+        },
+        "Auto Aim on Click": {
+          "type": "bool",
+          "value": true
+        },
+        "Instant Aim Centering": {
+          "type": "bool",
+          "value": false
+        },
+        "Ignore Friendly Entities": {
+          "type": "bool",
+          "value": false
+        },
+        "Ignore Teammates": {
+          "type": "bool",
+          "value": true
+        },
+        "Aim at Invisible Enemies": {
+          "type": "bool",
+          "value": false
+        },
+        "Line of Sight Check": {
+          "type": "bool",
+          "value": true
+        },
+        "Disable Aim While Breaking Block": {
+          "type": "bool",
+          "value": false
+        },
+        "Weapon Only Aim": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "Ambience": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Time": {
+          "type": "slider",
+          "value": 18000.0
+        }
+      }
+    },
+    "AutoPlay": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Uni Bed"
+        },
+        "Delay": {
+          "type": "slider",
+          "value": 1500.0
+        }
+      }
+    },
+    "AutoTool": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "Criticals": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "FakeLag": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Delay": {
+          "type": "slider",
+          "value": 500.0
+        }
+      }
+    },
+    "Velocity": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Simple"
+        },
+        "Horizontal": {
+          "type": "slider",
+          "value": 90.0
+        },
+        "Vertical": {
+          "type": "slider",
+          "value": 100.0
+        },
+        "Chance": {
+          "type": "slider",
+          "value": 100.0
+        },
+        "Only During Combat": {
+          "type": "bool",
+          "value": false
+        },
+        "Only While on Ground": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "BlockHit": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Range": {
+          "type": "slider",
+          "value": 3.1
+        },
+        "Block Chance": {
+          "type": "slider",
+          "value": 100.0
+        },
+        "Block Delay": {
+          "type": "slider",
+          "value": 30.0
+        },
+        "Combo Delay": {
+          "type": "slider",
+          "value": 30.0
+        }
+      }
+    },
+    "Midclick": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Add/Remove friend"
+        }
+      }
+    },
+    "ClickGui": {
+      "enabled": false,
+      "keycode": 54,
+      "settings": {
+        "Color": {
+          "type": "mode",
+          "value": "Static"
+        },
+        "BackGround": {
+          "type": "mode",
+          "value": "Gradient"
+        },
+        "ClickGui Color [H/S/B]": {
+          "type": "slider",
+          "value": 330.0
+        },
+        "Saturation [H/S/B]": {
+          "type": "slider",
+          "value": 0.0
+        }
+      }
+    },
+    "Tweaks": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "No Click Delay": {
+          "type": "bool",
+          "value": true
+        },
+        "No Jump Delay": {
+          "type": "bool",
+          "value": true
+        },
+        "No Hurt Cam": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "NoSlow": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {}
+    },
+    "Reach": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Range": {
+          "type": "doubleslider",
+          "valueMin": 3.0,
+          "valueMax": 3.08
+        },
+        "Chance": {
+          "type": "slider",
+          "value": 100.0
+        },
+        "Only Weapon": {
+          "type": "bool",
+          "value": false
+        },
+        "Only Move": {
+          "type": "bool",
+          "value": false
+        },
+        "Only Sprint": {
+          "type": "bool",
+          "value": false
+        },
+        "Only Speed Potion": {
+          "type": "bool",
+          "value": false
+        },
+        "Hit through blocks": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    "Sprint": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {}
+    },
+    "NoFall": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "Timer": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Mode": {
+          "type": "mode",
+          "value": "Constant"
+        },
+        "Speed": {
+          "type": "slider",
+          "value": 1.5
+        },
+        "Variation": {
+          "type": "slider",
+          "value": 15.0
+        },
+        "On Ground Speed": {
+          "type": "slider",
+          "value": 1.5
+        },
+        "Off Ground Speed": {
+          "type": "slider",
+          "value": 1.5
+        }
+      }
+    },
+    "WTap": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {}
+    },
+    "Blink": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {}
+    },
+    "HUD": {
+      "enabled": true,
+      "keycode": 0,
+      "settings": {
+        "Font": {
+          "type": "mode",
+          "value": "Minecraft"
+        },
+        "Theme": {
+          "type": "mode",
+          "value": "Astolfo"
+        },
+        "Array Color [H/S/B]": {
+          "type": "slider",
+          "value": 0.0
+        },
+        "Saturation [H/S/B]": {
+          "type": "slider",
+          "value": 1.0
+        },
+        "Edit Position": {
+          "type": "bool",
+          "value": false
+        },
+        "No Render Modules": {
+          "type": "bool",
+          "value": true
+        },
+        "Background": {
+          "type": "bool",
+          "value": true
+        },
+        "Lowercase": {
+          "type": "bool",
+          "value": false
+        },
+        "Suffix": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    },
+    "ESP": {
+      "enabled": false,
+      "keycode": 0,
+      "settings": {
+        "Box Mode": {
+          "type": "mode",
+          "value": "2D"
+        },
+        "Render Mode": {
+          "type": "mode",
+          "value": "Both"
+        },
+        "Enable Player Color": {
+          "type": "bool",
+          "value": true
+        },
+        "Player Color [H/S/B]": {
+          "type": "slider",
+          "value": 330.0
+        },
+        "Enable Chest Color": {
+          "type": "bool",
+          "value": false
+        },
+        "Chest Color [H/S/B]": {
+          "type": "slider",
+          "value": 0.0
+        },
+        "Check Invisibility": {
+          "type": "bool",
+          "value": false
+        },
+        "Check Teams": {
+          "type": "bool",
+          "value": false
+        },
+        "Disable if Chest Opened": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    }
+  },
+  "creationTime": "14:04:53"
+}
