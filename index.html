@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield Academy — Master Cybersecurity</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020b14;
+    --bg2: #040f1c;
+    --panel: #071628;
+    --green: #00ff9d;
+    --cyan: #00d4ff;
+    --red: #ff2d55;
+    --yellow: #f5c518;
+    --text: #c8dff0;
+    --muted: #4a7a9b;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 30px rgba(0,255,157,0.25);
+    --glow-c: 0 0 30px rgba(0,212,255,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 20px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* RADIAL GLOW CENTER */
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.3);
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 6px 18px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .badge::before {
+    content: '▶';
+    font-size: 8px;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s 0.15s ease both;
+  }
+
+  .hero-title .line1 { color: #fff; display: block; }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(0,255,157,0.5));
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-sub span { color: var(--cyan); font-weight: 600; }
+
+  /* TERMINAL TICKER */
+  .ticker {
+    margin-top: 32px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    padding: 12px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    max-width: 540px;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    animation: fadeDown 0.8s 0.45s ease both;
+  }
+
+  .ticker-inner {
+    white-space: nowrap;
+    animation: ticker 18s linear infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* PRICE BLOCK */
+  .price-block {
+    margin-top: 48px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s 0.6s ease both;
+  }
+
+  .price-was {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 6px;
+  }
+
+  .price-now {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 900;
+    color: var(--green);
+    filter: drop-shadow(0 0 30px rgba(0,255,157,0.6));
+    line-height: 1;
+  }
+
+  .price-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 36px;
+    padding: 20px 48px;
+    background: var(--green);
+    color: #000;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    animation: fadeDown 0.8s 0.75s ease both;
+    box-shadow: 0 0 40px rgba(0,255,157,0.4), inset 0 0 20px rgba(255,255,255,0.1);
+  }
+
+  .cta-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 60px rgba(0,255,157,0.7), inset 0 0 20px rgba(0,255,157,0.3);
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .cta-btn .icon {
+    font-size: 22px;
+  }
+
+  .cta-note {
+    margin-top: 14px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    animation: fadeDown 0.8s 0.9s ease both;
+    letter-spacing: 1px;
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 160px;
+    padding: 36px 24px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--cyan);
+    filter: drop-shadow(0 0 12px rgba(0,212,255,0.5));
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* SECTION */
+  section { padding: 100px 20px; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s;
+  }
+
+  .section-tag.visible { opacity: 1; transform: translateX(0); }
+
+  .section-tag::before { content: '// '; color: var(--muted); }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s 0.1s;
+  }
+
+  .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .section-desc {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s 0.2s;
+  }
+
+  .section-desc.visible { opacity: 1; transform: translateY(0); }
+
+  /* MODULES GRID */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 64px;
+  }
+
+  .module-card {
+    background: var(--bg2);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s;
+  }
+
+  .module-card.visible { opacity: 1; transform: translateY(0); }
+
+  .module-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .module-card:hover::before { transform: scaleX(1); }
+
+  .module-card:hover {
+    background: var(--panel);
+    box-shadow: inset 0 0 40px rgba(0,212,255,0.04);
+  }
+
+  .module-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .module-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .module-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .module-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .feature-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s;
+  }
+
+  .feature-item.visible { opacity: 1; transform: translateX(0); }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(0,255,157,0.08);
+    border: 1px solid rgba(0,255,157,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .feature-content h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .feature-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+  }
+
+  .testimonial {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s;
+  }
+
+  .testimonial.visible { opacity: 1; transform: translateY(0); }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 16px; right: 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 80px;
+    color: rgba(0,212,255,0.08);
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--cyan), var(--green));
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000;
+    font-size: 16px;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .author-info .name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+  }
+
+  .author-info .role {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .stars {
+    color: var(--yellow);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 64px;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(0,255,157,0.07) 0%, transparent 70%);
+  }
+
+  .final-cta-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 44px);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta-sub {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .final-price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(52px, 8vw, 90px);
+    font-weight: 900;
+    color: var(--green);
+    filter: drop-shadow(0 0 40px rgba(0,255,157,0.6));
+    position: relative;
+    z-index: 1;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .final-once {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--green); }
+
+  /* FLOATING PARTICLES */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) translateX(var(--dx)); opacity: 0; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* GUARANTEE BADGE */
+  .guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(245,197,24,0.05);
+    border: 1px solid rgba(245,197,24,0.2);
+    padding: 16px 32px;
+    margin-top: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .guarantee-icon { font-size: 32px; }
+
+  .guarantee-text { text-align: left; }
+  .guarantee-text strong {
+    display: block;
+    color: var(--yellow);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .guarantee-text span {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* GLITCH EFFECT on hover for title */
+  .hero-title:hover .line1 {
+    animation: glitch 0.3s ease;
+  }
+
+  @keyframes glitch {
+    0% { text-shadow: none; }
+    25% { text-shadow: 3px 0 var(--cyan), -3px 0 var(--red); }
+    50% { text-shadow: -3px 0 var(--cyan), 3px 0 var(--red); }
+    75% { text-shadow: 2px 0 var(--green), -2px 0 var(--cyan); }
+    100% { text-shadow: none; }
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    background: var(--green);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .scroll-top.show { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { background: #fff; transform: translateY(-3px); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .stats { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .modules-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .final-cta { padding: 48px 24px; }
+    .cta-btn { padding: 16px 32px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+
+  <div class="badge">Enrollment Now Open</div>
+
+  <h1 class="hero-title">
+    <span class="line1">MASTER THE</span>
+    <span class="line2">CYBER WORLD</span>
+  </h1>
+
+  <p class="hero-sub">
+    Go from zero to <span>professional-grade hacker</span> with the most hands-on cybersecurity course online. Real tools. Real labs. Real results.
+  </p>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      ⚡ ETHICAL HACKING &nbsp;|&nbsp; 🛡️ NETWORK SECURITY &nbsp;|&nbsp; 🔐 CRYPTOGRAPHY &nbsp;|&nbsp; 🕵️ OSINT &nbsp;|&nbsp; 💻 PENETRATION TESTING &nbsp;|&nbsp; 🦠 MALWARE ANALYSIS &nbsp;|&nbsp; 🔍 DIGITAL FORENSICS &nbsp;|&nbsp; ⚡ ETHICAL HACKING
+    </div>
+  </div>
+
+  <div class="price-block">
+    <div class="price-was">Regular price: $97.00</div>
+    <div class="price-now">$14.90</div>
+    <div class="price-label">ONE-TIME PAYMENT // LIFETIME ACCESS</div>
+  </div>
+
+  <a class="cta-btn" href="https://wa.me/5577998673486?text=I%20want%20to%20buy%20the%20Cybersecurity%20Course" target="_blank">
+    <span class="icon">🛡️</span>
+    ENROLL NOW — $14.90
+  </a>
+
+  <p class="cta-note">🔒 SECURE PURCHASE · INSTANT ACCESS · 7-DAY MONEY BACK GUARANTEE</p>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">2,400+</div>
+    <div class="stat-label">Students Enrolled</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">60+</div>
+    <div class="stat-label">Video Lessons</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Modules</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="container">
+    <span class="section-tag">Course Content</span>
+    <h2 class="section-title">What You'll Learn</h2>
+    <p class="section-desc">A structured, battle-tested curriculum designed to take you from beginner to cybersecurity professional.</p>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-num">MODULE 01</div>
+        <span class="module-icon">🔍</span>
+        <div class="module-title">Fundamentals of Cybersecurity</div>
+        <div class="module-desc">Build a rock-solid foundation in networking, operating systems, and the hacker mindset. Understand how attacks actually work.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 02</div>
+        <span class="module-icon">🕵️</span>
+        <div class="module-title">OSINT & Reconnaissance</div>
+        <div class="module-desc">Gather intelligence like a pro using open-source tools. Track digital footprints and map attack surfaces before touching a single target.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 03</div>
+        <span class="module-icon">💻</span>
+        <div class="module-title">Penetration Testing</div>
+        <div class="module-desc">Master the full pentest lifecycle using Kali Linux, Metasploit, Burp Suite and more. Learn to think like an attacker.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 04</div>
+        <span class="module-icon">🌐</span>
+        <div class="module-title">Web Application Hacking</div>
+        <div class="module-desc">Exploit SQL injection, XSS, CSRF, broken auth, IDOR and all OWASP Top 10 vulnerabilities in live lab environments.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 05</div>
+        <span class="module-icon">📡</span>
+        <div class="module-title">Network Security & Attacks</div>
+        <div class="module-desc">Intercept traffic, perform MITM attacks, crack Wi-Fi passwords and secure enterprise networks against real-world threats.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 06</div>
+        <span class="module-icon">🔐</span>
+        <div class="module-title">Cryptography & Privacy</div>
+        <div class="module-desc">Understand encryption, hashing, PKI, and digital signatures. Learn to protect data and stay anonymous online.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 07</div>
+        <span class="module-icon">🦠</span>
+        <div class="module-title">Malware Analysis</div>
+        <div class="module-desc">Dissect real malware samples in a safe sandbox. Understand ransomware, trojans, rootkits and how to detect them.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 08</div>
+        <span class="module-icon">🛡️</span>
+        <div class="module-title">Defense & Incident Response</div>
+        <div class="module-desc">Set up firewalls, IDS/IPS, SIEM and learn how to respond to breaches. Build the skills that companies pay top dollar for.</div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">MODULE 09</div>
+        <span class="module-icon">📜</span>
+        <div class="module-title">Career & Certifications</div>
+        <div class="module-desc">Get guidance on CEH, CompTIA Security+, OSCP, and how to build a portfolio that lands you a six-figure cybersecurity job.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <span class="section-tag">Why This Course</span>
+    <h2 class="section-title">Everything You Need to Succeed</h2>
+    <p class="section-desc">No fluff. No padding. Just the skills that matter in the real world.</p>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🎥</div>
+        <div class="feature-content">
+          <h4>HD Video Lessons</h4>
+          <p>Over 60 high-quality videos with clear narration and screen recordings of real tools in action.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🧪</div>
+        <div class="feature-content">
+          <h4>Live Lab Environments</h4>
+          <p>Practice on intentionally vulnerable machines. Hands-on learning is the only way to truly master hacking.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">♾️</div>
+        <div class="feature-content">
+          <h4>Lifetime Access</h4>
+          <p>Pay once, access forever. New modules added regularly at no extra cost.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-content">
+          <h4>Any Device, Anywhere</h4>
+          <p>Access on mobile, tablet or desktop. Learn at your own pace, on your own schedule.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👥</div>
+        <div class="feature-content">
+          <h4>Private Community</h4>
+          <p>Join a network of security-minded peers. Ask questions, share discoveries, grow together.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏆</div>
+        <div class="feature-content">
+          <h4>Completion Certificate</h4>
+          <p>Receive a verifiable certificate upon completion to add to your LinkedIn and resume.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-content">
+          <h4>Regular Updates</h4>
+          <p>Cybersecurity evolves fast. This course is updated constantly to reflect the latest threats and techniques.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-content">
+          <h4>100% Beginner Friendly</h4>
+          <p>No prior IT experience required. We start from the very basics and build up systematically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <span class="section-tag">Student Reviews</span>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-desc">Real feedback from real students who transformed their careers.</p>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I went from knowing nothing about cybersecurity to landing a junior pentester job in 4 months. The hands-on labs made all the difference. Best investment I've made.</p>
+        <div class="testimonial-author">
+          <div class="avatar">JM</div>
+          <div class="author-info">
+            <div class="name">James M.</div>
+            <div class="role">Junior Penetration Tester</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">The OSINT and web hacking modules blew my mind. I've bought other courses before but none explained things this clearly. Totally worth every penny — and it's insanely cheap.</p>
+        <div class="testimonial-author">
+          <div class="avatar">SR</div>
+          <div class="author-info">
+            <div class="name">Sarah R.</div>
+            <div class="role">IT Security Analyst</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I used this course to prepare for my CEH certification. Passed on the first try! The explanations are clear, practical and straight to the point. Highly recommend.</p>
+        <div class="testimonial-author">
+          <div class="avatar">KO</div>
+          <div class="author-info">
+            <div class="name">Kevin O.</div>
+            <div class="role">Certified Ethical Hacker</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding: 80px 20px;">
+  <div class="container">
+    <div class="final-cta">
+      <h2 class="final-cta-title">Ready to Become a<br>Cybersecurity Expert?</h2>
+      <p class="final-cta-sub">Join 2,400+ students already protecting the digital world. Your journey starts today — for less than a coffee per week.</p>
+
+      <div class="final-price">$14.90</div>
+      <div class="final-once">ONE-TIME PAYMENT // NO SUBSCRIPTIONS</div>
+
+      <a class="cta-btn" href="https://wa.me/5577998673486?text=I%20want%20to%20buy%20the%20Cybersecurity%20Course" target="_blank" style="margin-top: 0;">
+        <span class="icon">💬</span>
+        BUY NOW VIA WHATSAPP
+      </a>
+
+      <div style="margin-top: 32px; position: relative; z-index: 1;">
+        <div class="guarantee">
+          <div class="guarantee-icon">🛡️</div>
+          <div class="guarantee-text">
+            <strong>7-Day Money Back Guarantee</strong>
+            <span>Not satisfied? Full refund. No questions asked.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>CyberShield Academy</span> — All rights reserved.<br>
+  <span style="font-size: 11px; color: var(--muted); display: block; margin-top: 8px;">This course is for educational and ethical purposes only. Always obtain proper authorization before testing any system.</span>
+  </p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // PARTICLES
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${Math.random() > 0.7 ? 2 : 1}px;
+      height: ${Math.random() > 0.7 ? 2 : 1}px;
+      --dx: ${(Math.random() - 0.5) * 200}px;
+      animation-duration: ${8 + Math.random() * 12}s;
+      animation-delay: ${Math.random() * 10}s;
+      background: ${Math.random() > 0.5 ? '#00d4ff' : '#00ff9d'};
+      box-shadow: 0 0 4px currentColor;
+    `;
+    container.appendChild(p);
+  }
+
+  // INTERSECTION OBSERVER
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.stat-item, .module-card, .feature-item, .testimonial, .section-tag, .section-title, .section-desc').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 100;
+    observer.observe(el);
+  });
+
+  // SCROLL TOP
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // COUNTER ANIMATION
+  function animateCount(el, target, suffix = '') {
+    let start = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        start = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(start).toLocaleString() + suffix;
+    }, 25);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        nums[0] && animateCount(nums[0], 2400, '+');
+        nums[1] && animateCount(nums[1], 60, '+');
+        nums[2] && animateCount(nums[2], 12, '');
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsEl = document.querySelector('.stats');
+  if (statsEl) statsObserver.observe(statsEl);
+
+  // CUSTOM CURSOR GLOW (desktop only)
+  if (window.innerWidth > 768) {
+    const glow = document.createElement('div');
+    glow.style.cssText = `
+      position: fixed; pointer-events: none; z-index: 9997;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.04) 0%, transparent 70%);
+      transform: translate(-50%, -50%); transition: left 0.1s, top 0.1s;
+    `;
+    document.body.appendChild(glow);
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  }
+</script>
+</body>
+</html>
